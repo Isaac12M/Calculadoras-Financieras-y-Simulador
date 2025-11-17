@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadoras Financieras</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Calculadoras Financieras</h1>
+        <p>Interés Simple, Interés Compuesto y Simulador de Crédito</p>
+    </header>
+    
+    <div class="container">
+        <div class="calculator-selector">
+            <button class="calc-btn active" data-calc="simple">
+                <span>Interés Simple</span>
+            </button>
+            <button class="calc-btn" data-calc="compound">
+                <span>Interés Compuesto</span>
+            </button>
+            <button class="calc-btn" data-calc="credit">
+                <span>Simulador de Crédito</span>
+            </button>
+        </div>
+        
+        <!-- Calculadora de Interés Simple -->
+        <div id="simple-calculator" class="calculator active">
+            <h2>Calculadora de Interés Simple</h2>
+            <p>Complete tres valores y seleccione la incógnita a calcular</p>
+            
+            <form id="simple-form">
+                <div class="form-row">
+                    <div class="form-group input-with-validation">
+                        <label for="simple-capital">Capital (C)</label>
+                        <input type="number" id="simple-capital" step="any" min="0" placeholder="Ej: 1000">
+                        <div class="validation-message" id="simple-capital-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                    
+                    <div class="form-group input-with-validation">
+                        <label for="simple-rate">Tasa de Interés Anual (%) (i)</label>
+                        <input type="number" id="simple-rate" step="any" min="0" placeholder="Ej: 5">
+                        <div class="validation-message" id="simple-rate-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group input-with-validation">
+                        <label for="simple-time">Tiempo (n)</label>
+                        <div class="time-input-container">
+                            <input type="number" id="simple-time" step="any" min="0" placeholder="Ej: 2">
+                            <select id="simple-time-unit">
+                                <option value="years">Años</option>
+                                <option value="months">Meses</option>
+                            </select>
+                        </div>
+                        <div class="validation-message" id="simple-time-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                    
+                    <div class="form-group input-with-validation">
+                        <label for="simple-interest">Interés (I)</label>
+                        <input type="number" id="simple-interest" step="any" min="0" placeholder="Ej: 100">
+                        <div class="validation-message" id="simple-interest-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group input-with-validation">
+                        <label for="simple-amount">Monto (M)</label>
+                        <input type="number" id="simple-amount" step="any" min="0" placeholder="Ej: 1100">
+                        <div class="validation-message" id="simple-amount-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="simple-unknown">Incógnita a Calcular</label>
+                        <select id="simple-unknown">
+                            <option value="capital">Capital (C)</option>
+                            <option value="rate">Tasa de Interés (i)</option>
+                            <option value="time">Tiempo (n)</option>
+                            <option value="interest">Interés (I)</option>
+                            <option value="amount">Monto (M)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="simple-formula">Fórmula a Utilizar</label>
+                    <input type="text" id="simple-formula" placeholder="La fórmula se completará automáticamente" readonly>
+                </div>
+                
+               <div class="btn-group">
+    <button type="button" id="simple-calculate" class="btn btn-calculate">Calcular</button>
+    <button type="button" id="simple-reset" class="btn btn-reset">Reiniciar</button>
+</div>
+            </form>
+            
+            
+            <div id="simple-result" class="result">
+                <h3>Resultado</h3>
+                <div class="result-item">
+                    <span class="result-label">Capital (C):</span>
+                    <span id="simple-result-capital">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Tasa de Interés (i):</span>
+                    <span id="simple-result-rate">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Tiempo (n):</span>
+                    <span id="simple-result-time">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Interés (I):</span>
+                    <span id="simple-result-interest">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Monto (M):</span>
+                    <span id="simple-result-amount">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Calculadora de Interés Compuesto -->
+        <div id="compound-calculator" class="calculator">
+            <h2>Calculadora de Interés Compuesto</h2>
+            <p>Complete cuatro valores y seleccione la incógnita a calcular</p>
+            
+            <form id="compound-form">
+                <div class="form-row">
+                    <div class="form-group input-with-validation">
+                        <label for="compound-capital">Capital (C)</label>
+                        <input type="number" id="compound-capital" step="any" min="0" placeholder="Ej: 1000">
+                        <div class="validation-message" id="compound-capital-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                    
+                    <div class="form-group input-with-validation">
+                        <label for="compound-rate">Tasa de Interés Anual (%) (i)</label>
+                        <input type="number" id="compound-rate" step="any" min="0" placeholder="Ej: 5">
+                        <div class="validation-message" id="compound-rate-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group input-with-validation">
+                        <label for="compound-time">Tiempo (n)</label>
+                        <div class="time-input-container">
+                            <input type="number" id="compound-time" step="any" min="0" placeholder="Ej: 2">
+                            <select id="compound-time-unit">
+                                <option value="years">Años</option>
+                                <option value="months">Meses</option>
+                            </select>
+                        </div>
+                        <div class="validation-message" id="compound-time-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                    
+                    <div class="form-group input-with-validation">
+                        <label for="compound-compounding">Capitalizaciones por Año (m)</label>
+                        <input type="number" id="compound-compounding" step="1" min="1" value="1" placeholder="Ej: 12">
+                        <div class="validation-message" id="compound-compounding-validation">
+                            Solo se permiten números enteros mayores a 0
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group input-with-validation">
+                        <label for="compound-amount">Monto (M)</label>
+                        <input type="number" id="compound-amount" step="any" min="0" placeholder="Ej: 1100">
+                        <div class="validation-message" id="compound-amount-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                    
+                    <div class="form-group input-with-validation">
+                        <label for="compound-interest">Interés (I)</label>
+                        <input type="number" id="compound-interest" step="any" min="0" placeholder="Ej: 100">
+                        <div class="validation-message" id="compound-interest-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="compound-unknown">Incógnita a Calcular</label>
+                    <select id="compound-unknown">
+                        <option value="capital">Capital (C)</option>
+                        <option value="rate">Tasa de Interés (i)</option>
+                        <option value="time">Tiempo (n)</option>
+                        <option value="compounding">Capitalizaciones (m)</option>
+                        <option value="amount">Monto (M)</option>
+                        <option value="interest">Interés (I)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="compound-formula">Fórmula a Utilizar</label>
+                    <input type="text" id="compound-formula" placeholder="La fórmula se completará automáticamente" readonly>
+                </div>
+                
+                <div class="btn-group">
+    <button type="button" id="compound-calculate" class="btn btn-calculate">Calcular</button>
+    <button type="button" id="compound-reset" class="btn btn-reset">Reiniciar</button>
+</div>
+            </form>
+            
+            <div id="compound-result" class="result">
+                <h3>Resultado</h3>
+                <div class="result-item">
+                    <span class="result-label">Capital (C):</span>
+                    <span id="compound-result-capital">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Tasa de Interés (i):</span>
+                    <span id="compound-result-rate">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Tiempo (n):</span>
+                    <span id="compound-result-time">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Capitalizaciones (m):</span>
+                    <span id="compound-result-compounding">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Monto (M):</span>
+                    <span id="compound-result-amount">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Interés (I):</span>
+                    <span id="compound-result-interest">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Simulador de Crédito -->
+        <div id="credit-calculator" class="calculator">
+            <h2>Simulador de Crédito Bancario</h2>
+            <p>Complete los datos del crédito y seleccione el tipo de tabla de amortización</p>
+            
+            <form id="credit-form">
+                <div class="form-row">
+                    <div class="form-group input-with-validation">
+                        <label for="credit-amount">Monto del Crédito (C)</label>
+                        <input type="number" id="credit-amount" step="any" min="0" placeholder="Ej: 10000">
+                        <div class="validation-message" id="credit-amount-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                    
+                    <div class="form-group input-with-validation">
+                        <label for="credit-rate">Tasa de Interés Anual (%) (i)</label>
+                        <input type="number" id="credit-rate" step="any" min="0" placeholder="Ej: 12">
+                        <div class="validation-message" id="credit-rate-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group input-with-validation">
+                        <label for="credit-time">Plazo</label>
+                        <div class="time-input-container">
+                            <input type="number" id="credit-time" step="any" min="0" placeholder="Ej: 5">
+                            <select id="credit-time-unit">
+                                <option value="years">Años</option>
+                                <option value="months">Meses</option>
+                            </select>
+                        </div>
+                        <div class="validation-message" id="credit-time-validation">
+                            Solo se permiten números positivos mayores a 0
+                        </div>
+                    </div>
+                    
+                    <!-- Campo eliminado: Pagos por Año (m) -->
+                </div>
+                
+                <div class="form-group">
+                    <label for="credit-type">Tipo de Tabla de Amortización</label>
+                    <select id="credit-type">
+                        <option value="french">Tabla Francesa (Cuotas Constantes)</option>
+                        <option value="german">Tabla Alemana (Cuotas Decrecientes)</option>
+                    </select>
+                </div>
+                
+               <div class="btn-group">
+    <button type="button" id="credit-calculate" class="btn btn-calculate">Calcular Amortización</button>
+    <button type="button" id="credit-reset" class="btn btn-reset">Reiniciar</button>
+</div>
+            </form>
+            
+            <div id="credit-result" class="result">
+                <h3>Resumen del Crédito</h3>
+                <div class="result-item">
+                    <span class="result-label">Monto del Crédito:</span>
+                    <span id="credit-result-amount">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Tasa de Interés Anual:</span>
+                    <span id="credit-result-rate">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Plazo:</span>
+                    <span id="credit-result-time">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Total de Pagos:</span>
+                    <span id="credit-result-total-payments">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Pago Mensual Promedio:</span>
+                    <span id="credit-result-monthly-payment">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Interés Total a Pagar:</span>
+                    <span id="credit-result-total-interest">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Monto Total a Pagar:</span>
+                    <span id="credit-result-total-amount">-</span>
+                </div>
+                
+                <div class="table-container">
+                    <h3>Tabla de Amortización</h3>
+                    <table id="credit-table">
+                        <thead>
+                            <tr>
+                                <th>Período</th>
+                                <th>Cuota</th>
+                                <th>Capital</th>
+                                <th>Interés</th>
+                                <th>Saldo Restante</th>
+                            </tr>
+                        </thead>
+                        <tbody id="credit-table-body">
+                            <!-- Las filas se generarán dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Proyecto de Calculadoras Financieras - Desarrollado por Isaac Merchán</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
